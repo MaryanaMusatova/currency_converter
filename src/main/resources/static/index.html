@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Currency Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .endpoint {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+            transition: transform 0.3s ease;
+        }
+        .endpoint:hover {
+            transform: translateX(10px);
+        }
+        a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        a:hover {
+            color: #45a049;
+            text-decoration: underline;
+        }
+        .method {
+            background: #4CAF50;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .status {
+            background: #4CAF50;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>💰 Currency Converter API</h1>
+
+    <div class="status">
+        ✅ <strong>Application is running!</strong>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span>
+        <strong>All currency rates:</strong><br>
+        <a href="/api/currency-rates" target="_blank">/api/currency-rates</a>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span>
+        <strong>Currency converter (example):</strong><br>
+        <a href="/api/currency-rates/convert?from=USD&to=EUR&amount=100" target="_blank">
+            /api/currency-rates/convert?from=USD&to=EUR&amount=100
+        </a>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span>
+        <strong>Get rate by currency code:</strong><br>
+        <a href="/api/currency-rates/code/USD" target="_blank">/api/currency-rates/code/USD</a><br>
+        <a href="/api/currency-rates/code/EUR" target="_blank">/api/currency-rates/code/EUR</a><br>
+        <a href="/api/currency-rates/code/GBP" target="_blank">/api/currency-rates/code/GBP</a>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">POST</span>
+        <strong>Update rates from Central Bank (CBR):</strong><br>
+        Use Postman: POST /api/currency-rates/update-from-cbr
+    </div>
+
+    <div style="margin-top: 30px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+        <strong>💡 Tip:</strong> Open links in new tabs to test the API. The app uses real data from the Central Bank of Russia!
+    </div>
+</div>
+</body>
+</html>
