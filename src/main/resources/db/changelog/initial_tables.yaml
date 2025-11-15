@@ -1,0 +1,83 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: system
+      changes:
+        - createTable:
+            tableName: currency_rates
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: currency_code
+                  type: VARCHAR(3)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: currency_name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: exchange_rate
+                  type: DECIMAL(10,4)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: nominal
+                  type: INTEGER
+                  defaultValue: 1
+              - column:
+                  name: last_updated
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+  - changeSet:
+      id: 2
+      author: system
+      changes:
+        - insert:
+            tableName: currency_rates
+            columns:
+              - column: {name: currency_code, value: USD}
+              - column: {name: currency_name, value: US Dollar}
+              - column: {name: exchange_rate, value: 90.5000}
+              - column: {name: nominal, value: 1}
+
+        - insert:
+            tableName: currency_rates
+            columns:
+              - column: {name: currency_code, value: EUR}
+              - column: {name: currency_name, value: Euro}
+              - column: {name: exchange_rate, value: 98.2000}
+              - column: {name: nominal, value: 1}
+
+        - insert:
+            tableName: currency_rates
+            columns:
+              - column: {name: currency_code, value: GBP}
+              - column: {name: currency_name, value: British Pound}
+              - column: {name: exchange_rate, value: 115.0000}
+              - column: {name: nominal, value: 1}
+
+        - insert:
+            tableName: currency_rates
+            columns:
+              - column: {name: currency_code, value: JPY}
+              - column: {name: currency_name, value: Japanese Yen}
+              - column: {name: exchange_rate, value: 0.6200}
+              - column: {name: nominal, value: 100}
+
+        - insert:
+            tableName: currency_rates
+            columns:
+              - column: {name: currency_code, value: CNY}
+              - column: {name: currency_name, value: Chinese Yuan}
+              - column: {name: exchange_rate, value: 12.5000}
+              - column: {name: nominal, value: 10}
